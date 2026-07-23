@@ -1,0 +1,44 @@
+unique_name: DIM_DATE
+object_type: dataset
+label: DIM_DATE
+connection_id: Connection - APEI Enrollment Marketing
+table: DIM_DATE
+columns:
+- name: DATE_ID
+  data_type: date
+- name: DAY_OF_WEEK
+  data_type: int
+- name: DAY_NAME
+  data_type: string
+- name: DAY_OF_MONTH
+  data_type: int
+- name: DAY_OF_YEAR
+  data_type: int
+- name: ISO_WEEK
+  data_type: int
+- name: ISO_YEAR
+  data_type: int
+- name: MONTH_NUM
+  data_type: int
+- name: MONTH_NAME
+  data_type: string
+- name: YEAR_MONTH
+  data_type: string
+- name: QUARTER_NUM
+  data_type: int
+- name: QUARTER_NAME
+  data_type: string
+- name: QUARTER_LABEL
+  data_type: string
+- name: YEAR_NUM
+  data_type: int
+- name: SEASON
+  data_type: string
+- name: IS_WEEKEND
+  data_type: boolean
+- name: IS_MONTH_START
+  data_type: boolean
+- name: IS_HOLIDAY
+  data_type: boolean
+- name: HOLIDAY_NAME
+  data_type: string

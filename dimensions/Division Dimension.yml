@@ -1,0 +1,41 @@
+unique_name: Division Dimension
+object_type: dimension
+label: Division Dimension
+description: APEI operating division (Military+ / Health+). Secured by the Division Security Filter row-security object.
+type: standard
+hierarchies:
+- unique_name: Division
+  label: Division
+  folder: Division Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: Division
+    secondary_attributes:
+    - unique_name: Division Code
+      label: Division Code
+      dataset: DIM_DIVISION
+      name_column: DIVISION_CODE
+      key_columns:
+      - DIVISION_CODE
+      sort_column: DIVISION_CODE
+      folder: Division Attributes
+level_attributes:
+- unique_name: Division
+  label: Division
+  dataset: DIM_DIVISION
+  name_column: DIVISION_NAME
+  key_columns:
+  - DIVISION_ID
+  is_unique_key: true
+  sort_column: DIVISION_ID
+relationships:
+- unique_name: Division_Row_Security
+  from:
+    hierarchy: Division
+    level: Division
+    dataset: DIM_DIVISION
+    join_columns:
+    - DIVISION_ID
+  to:
+    row_security: Division Security Filter
+  type: embedded

@@ -1,0 +1,6 @@
+unique_name: Cost per Start
+object_type: metric_calc
+label: Cost per Start
+description: Marketing spend per new student start — the headline acquisition-efficiency metric.
+expression: CASE WHEN ISEMPTY([Measures].[Total Starts]) THEN NULL ELSE [Measures].[Total Spend] / [Measures].[Total Starts] END
+format: $#,##0

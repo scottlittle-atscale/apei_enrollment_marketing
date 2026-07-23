@@ -1,0 +1,16 @@
+unique_name: DIM_INSTITUTION
+object_type: dataset
+label: DIM_INSTITUTION
+connection_id: Connection - APEI Enrollment Marketing
+table: DIM_INSTITUTION
+columns:
+- name: INSTITUTION_ID
+  data_type: long
+- name: INSTITUTION_NAME
+  data_type: string
+- name: INSTITUTION_SHORT
+  data_type: string
+- name: DIVISION_ID
+  data_type: long
+- name: DELIVERY_MODE
+  data_type: string

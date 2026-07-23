@@ -1,0 +1,32 @@
+unique_name: FACT_FUNNEL
+object_type: dataset
+label: FACT_FUNNEL
+connection_id: Connection - APEI Enrollment Marketing
+table: FACT_FUNNEL
+columns:
+- name: FUNNEL_ID
+  data_type: long
+- name: DATE_ID
+  data_type: date
+- name: CHANNEL_ID
+  data_type: long
+- name: CAMPAIGN_ID
+  data_type: long
+- name: DIVISION_ID
+  data_type: long
+- name: INSTITUTION_ID
+  data_type: long
+- name: AUDIENCE_ID
+  data_type: long
+- name: PROGRAM_ID
+  data_type: long
+- name: GEO_ID
+  data_type: long
+- name: LEADS
+  data_type: long
+- name: APPLICATIONS
+  data_type: long
+- name: ENROLLMENTS
+  data_type: long
+- name: EXPECTED_FIRST_YEAR_REVENUE
+  data_type: decimal(14,2)

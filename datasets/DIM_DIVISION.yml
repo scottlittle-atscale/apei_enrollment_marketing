@@ -1,0 +1,14 @@
+unique_name: DIM_DIVISION
+object_type: dataset
+label: DIM_DIVISION
+connection_id: Connection - APEI Enrollment Marketing
+table: DIM_DIVISION
+columns:
+- name: DIVISION_ID
+  data_type: long
+- name: DIVISION_NAME
+  data_type: string
+- name: DIVISION_CODE
+  data_type: string
+- name: DIVISION_FULL_NAME
+  data_type: string

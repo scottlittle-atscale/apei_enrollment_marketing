@@ -1,0 +1,6 @@
+unique_name: Connection - APEI Enrollment Marketing
+label: Connection - APEI Enrollment Marketing
+object_type: connection
+as_connection: Snowflake
+database: SE_DEMO_LIBRARY
+schema: APEI_MARKETING_DEMO

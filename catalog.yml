@@ -1,0 +1,7 @@
+unique_name: apei_enrollment_marketing_catalog
+object_type: catalog
+label: APEI Enrollment Marketing
+description: 'Enrollment-marketing acquisition-efficiency model spanning the Military+ and Health+ divisions: cost per lead / application / start across marketing spend and the inquiry->application->start funnel, with division-based user row-level security.'
+version: 1.7
+aggressive_agg_promotion: false
+build_speculative_aggs: false

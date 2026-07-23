@@ -1,0 +1,6 @@
+unique_name: Lead to Start Rate
+object_type: metric_calc
+label: Lead to Start Rate
+description: Overall inquiry-to-start conversion.
+expression: CASE WHEN ISEMPTY([Measures].[Total Leads]) THEN NULL ELSE [Measures].[Total Starts] / [Measures].[Total Leads] END
+format: percent

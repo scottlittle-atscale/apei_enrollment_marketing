@@ -1,0 +1,255 @@
+# data_profile.yaml — apei_enrollment_marketing
+# Follows the Tabular Data Profile spec. Generated deterministically at seed=42.
+
+profile_version: "1.0"
+use_case_slug: apei_enrollment_marketing
+generated_at: 2026-07-22
+window:
+  start_date: 2023-07-01
+  end_date:   2026-06-30
+currency: USD
+
+tables:
+
+  dim_date:
+    row_count: 1096
+    primary_key: [date_id]
+    foreign_keys: []
+    columns:
+      - {name: date_id,        likely_role: primary_key}
+      - {name: day_of_week,    likely_role: low_cardinality_attribute}
+      - {name: day_name,       likely_role: low_cardinality_attribute}
+      - {name: day_of_month,   likely_role: low_cardinality_attribute}
+      - {name: day_of_year,    likely_role: low_cardinality_attribute}
+      - {name: iso_week,       likely_role: low_cardinality_attribute}
+      - {name: iso_year,       likely_role: low_cardinality_attribute}
+      - {name: month_num,      likely_role: low_cardinality_attribute}
+      - {name: month_name,     likely_role: low_cardinality_attribute}
+      - {name: year_month,     likely_role: low_cardinality_attribute}
+      - {name: quarter_num,    likely_role: low_cardinality_attribute}
+      - {name: quarter_name,   likely_role: low_cardinality_attribute}
+      - {name: quarter_label,  likely_role: low_cardinality_attribute}
+      - {name: year_num,       likely_role: low_cardinality_attribute}
+      - {name: season,         likely_role: low_cardinality_attribute}
+      - {name: is_weekend,     likely_role: low_cardinality_attribute}
+      - {name: is_month_start, likely_role: low_cardinality_attribute}
+      - {name: is_holiday,     likely_role: low_cardinality_attribute}
+      - {name: holiday_name,   likely_role: low_cardinality_attribute}
+    hierarchies:
+      - {name: Calendar, levels: [year_num, quarter_label, year_month, date_id]}
+
+  dim_division:
+    row_count: 2
+    primary_key: [division_id]
+    foreign_keys: []
+    notes: "RLS security anchor. division_id is denormalized onto both fact tables."
+    columns:
+      - {name: division_id,        likely_role: primary_key}
+      - {name: division_name,      likely_role: low_cardinality_attribute}
+      - {name: division_code,      likely_role: low_cardinality_attribute}
+      - {name: division_full_name, likely_role: low_cardinality_attribute}
+
+  dim_audience:
+    row_count: 10
+    primary_key: [audience_id]
+    foreign_keys:
+      - {column: division_id, references: "dim_division.division_id"}
+    columns:
+      - {name: audience_id,    likely_role: primary_key}
+      - {name: audience_name,  likely_role: low_cardinality_attribute}
+      - {name: audience_group, likely_role: low_cardinality_attribute}
+      - {name: division_id,    likely_role: foreign_key}
+    hierarchies:
+      - {name: Audience, levels: [audience_group, audience_name]}
+
+  dim_program:
+    row_count: 20
+    primary_key: [program_id]
+    foreign_keys:
+      - {column: division_id, references: "dim_division.division_id"}
+    columns:
+      - {name: program_id,         likely_role: primary_key}
+      - {name: program_name,       likely_role: low_cardinality_attribute}
+      - {name: program_group,      likely_role: low_cardinality_attribute}
+      - {name: credential_level,   likely_role: low_cardinality_attribute}
+      - {name: division_id,        likely_role: foreign_key}
+      - {name: is_online,          likely_role: low_cardinality_attribute}
+      - {name: first_year_tuition, likely_role: measure}
+    hierarchies:
+      - {name: Program, levels: [program_group, credential_level, program_name]}
+
+  dim_institution:
+    row_count: 4
+    primary_key: [institution_id]
+    foreign_keys:
+      - {column: division_id, references: "dim_division.division_id"}
+    columns:
+      - {name: institution_id,    likely_role: primary_key}
+      - {name: institution_name,  likely_role: low_cardinality_attribute}
+      - {name: institution_short, likely_role: low_cardinality_attribute}
+      - {name: division_id,       likely_role: foreign_key}
+      - {name: delivery_mode,     likely_role: low_cardinality_attribute}
+
+  dim_channel:
+    row_count: 11
+    primary_key: [channel_id]
+    foreign_keys: []
+    columns:
+      - {name: channel_id,     likely_role: primary_key}
+      - {name: channel_name,   likely_role: low_cardinality_attribute}
+      - {name: channel_type,   likely_role: low_cardinality_attribute}
+      - {name: channel_family, likely_role: low_cardinality_attribute}
+      - {name: is_paid_media,  likely_role: low_cardinality_attribute}
+    hierarchies:
+      - {name: Channel, levels: [channel_family, channel_name]}
+
+  dim_geography:
+    row_count: 41
+    primary_key: [geo_id]
+    foreign_keys:
+      - {column: division_id, references: "dim_division.division_id"}
+    columns:
+      - {name: geo_id,      likely_role: primary_key}
+      - {name: geo_name,    likely_role: low_cardinality_attribute}
+      - {name: geo_type,    likely_role: low_cardinality_attribute}
+      - {name: city,        likely_role: low_cardinality_attribute}
+      - {name: state,       likely_role: low_cardinality_attribute}
+      - {name: region,      likely_role: low_cardinality_attribute}
+      - {name: division_id, likely_role: foreign_key}
+    hierarchies:
+      - {name: Geography, levels: [region, state, geo_name]}
+
+  dim_user_security:
+    row_count: 7
+    primary_key: [user_email, division_id]
+    foreign_keys:
+      - {column: division_id, references: "dim_division.division_id"}
+    notes: "Row-level-security map. Join fact.division_id -> this table filtered by current
+            user_email. Full-access users have one row per division; hans has Health+ only."
+    columns:
+      - {name: user_email,    likely_role: primary_key}
+      - {name: division_id,   likely_role: primary_key}
+      - {name: division_name, likely_role: low_cardinality_attribute}
+      - {name: access_level,  likely_role: low_cardinality_attribute}
+      - {name: full_name,     likely_role: low_cardinality_attribute}
+
+  dim_campaign:
+    row_count: 69
+    primary_key: [campaign_id]
+    foreign_keys:
+      - {column: channel_id,     references: "dim_channel.channel_id"}
+      - {column: division_id,    references: "dim_division.division_id"}
+      - {column: audience_id,    references: "dim_audience.audience_id"}
+      - {column: institution_id, references: "dim_institution.institution_id"}
+    columns:
+      - {name: campaign_id,    likely_role: primary_key}
+      - {name: campaign_name,  likely_role: low_cardinality_attribute}
+      - {name: channel_id,     likely_role: foreign_key}
+      - {name: division_id,    likely_role: foreign_key}
+      - {name: audience_id,    likely_role: foreign_key}
+      - {name: institution_id, likely_role: foreign_key}
+      - {name: program_group,  likely_role: low_cardinality_attribute}
+      - {name: campaign_type,  likely_role: low_cardinality_attribute}
+      - {name: is_branded,     likely_role: low_cardinality_attribute}
+      - {name: start_date,     likely_role: date_dimension}
+      - {name: end_date,       likely_role: date_dimension}
+
+  fact_marketing_spend:
+    row_count: 378120
+    grain: "date x campaign x geography x program"
+    primary_key: [spend_id]
+    foreign_keys:
+      - {column: date_id,        references: "dim_date.date_id"}
+      - {column: channel_id,     references: "dim_channel.channel_id"}
+      - {column: campaign_id,    references: "dim_campaign.campaign_id"}
+      - {column: division_id,    references: "dim_division.division_id"}
+      - {column: institution_id, references: "dim_institution.institution_id"}
+      - {column: audience_id,    references: "dim_audience.audience_id"}
+      - {column: program_id,     references: "dim_program.program_id"}
+      - {column: geo_id,         references: "dim_geography.geo_id"}
+    columns:
+      - {name: spend_id,       likely_role: primary_key}
+      - {name: date_id,        likely_role: foreign_key}
+      - {name: channel_id,     likely_role: foreign_key}
+      - {name: campaign_id,    likely_role: foreign_key}
+      - {name: division_id,    likely_role: foreign_key}
+      - {name: institution_id, likely_role: foreign_key}
+      - {name: audience_id,    likely_role: foreign_key}
+      - {name: program_id,     likely_role: foreign_key}
+      - {name: geo_id,         likely_role: foreign_key}
+      - {name: impressions,    likely_role: measure, additive: true}
+      - {name: clicks,         likely_role: measure, additive: true}
+      - {name: spend,          likely_role: measure, additive: true}
+
+  fact_funnel:
+    row_count: 328748
+    grain: "date x campaign x geography x program x audience (last-touch acquisition cohort)"
+    primary_key: [funnel_id]
+    foreign_keys:
+      - {column: date_id,        references: "dim_date.date_id"}
+      - {column: channel_id,     references: "dim_channel.channel_id"}
+      - {column: campaign_id,    references: "dim_campaign.campaign_id"}
+      - {column: division_id,    references: "dim_division.division_id"}
+      - {column: institution_id, references: "dim_institution.institution_id"}
+      - {column: audience_id,    references: "dim_audience.audience_id"}
+      - {column: program_id,     references: "dim_program.program_id"}
+      - {column: geo_id,         references: "dim_geography.geo_id"}
+    columns:
+      - {name: funnel_id,                   likely_role: primary_key}
+      - {name: date_id,                     likely_role: foreign_key}
+      - {name: channel_id,                  likely_role: foreign_key}
+      - {name: campaign_id,                 likely_role: foreign_key}
+      - {name: division_id,                 likely_role: foreign_key}
+      - {name: institution_id,              likely_role: foreign_key}
+      - {name: audience_id,                 likely_role: foreign_key}
+      - {name: program_id,                  likely_role: foreign_key}
+      - {name: geo_id,                      likely_role: foreign_key}
+      - {name: leads,                       likely_role: measure, additive: true}
+      - {name: applications,                likely_role: measure, additive: true}
+      - {name: enrollments,                 likely_role: measure, additive: true}
+      - {name: expected_first_year_revenue, likely_role: measure, additive: true}
+    derived_measures:
+      - {name: cost_per_lead,        formula: "sum(fact_marketing_spend.spend) / sum(leads)"}
+      - {name: cost_per_application, formula: "sum(fact_marketing_spend.spend) / sum(applications)"}
+      - {name: cost_per_start,       formula: "sum(fact_marketing_spend.spend) / sum(enrollments)"}
+      - {name: lead_to_start_rate,   formula: "sum(enrollments) / sum(leads)"}
+
+  fact_marketing_budget:
+    row_count: 756
+    grain: "month x division x channel"
+    primary_key: [budget_id]
+    foreign_keys:
+      - {column: month_start_date, references: "dim_date.date_id"}
+      - {column: division_id,      references: "dim_division.division_id"}
+      - {column: channel_id,       references: "dim_channel.channel_id"}
+    columns:
+      - {name: budget_id,        likely_role: primary_key}
+      - {name: month_start_date, likely_role: foreign_key}
+      - {name: division_id,      likely_role: foreign_key}
+      - {name: channel_id,       likely_role: foreign_key}
+      - {name: target_spend,     likely_role: measure, additive: true}
+
+# ============================================================
+# Inferred relationships — all validated at match_rate 1.0 (0 FK orphans), 1:N dim -> fact
+# ============================================================
+inferred_relationships:
+  - {parent: "dim_date.date_id",               child: "fact_marketing_spend.date_id",        cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_channel.channel_id",         child: "fact_marketing_spend.channel_id",     cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_campaign.campaign_id",       child: "fact_marketing_spend.campaign_id",    cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_division.division_id",       child: "fact_marketing_spend.division_id",    cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_institution.institution_id", child: "fact_marketing_spend.institution_id", cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_audience.audience_id",       child: "fact_marketing_spend.audience_id",    cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_program.program_id",         child: "fact_marketing_spend.program_id",     cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_geography.geo_id",           child: "fact_marketing_spend.geo_id",         cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_date.date_id",               child: "fact_funnel.date_id",                 cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_channel.channel_id",         child: "fact_funnel.channel_id",              cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_campaign.campaign_id",       child: "fact_funnel.campaign_id",             cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_division.division_id",       child: "fact_funnel.division_id",             cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_institution.institution_id", child: "fact_funnel.institution_id",          cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_audience.audience_id",       child: "fact_funnel.audience_id",             cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_program.program_id",         child: "fact_funnel.program_id",              cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_geography.geo_id",           child: "fact_funnel.geo_id",                  cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_date.date_id",               child: "fact_marketing_budget.month_start_date", cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_division.division_id",       child: "fact_marketing_budget.division_id",   cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_channel.channel_id",         child: "fact_marketing_budget.channel_id",    cardinality: "1:N", match_rate: 1.0}
+  - {parent: "dim_division.division_id",       child: "dim_user_security.division_id",       cardinality: "1:N", match_rate: 1.0, note: "row-security map"}

@@ -1,0 +1,146 @@
+erDiagram
+    DIM_DATE        ||--o{ FACT_MARKETING_SPEND  : "date_id"
+    DIM_DATE        ||--o{ FACT_FUNNEL            : "date_id"
+    DIM_DATE        ||--o{ FACT_MARKETING_BUDGET  : "month_start_date"
+
+    DIM_DIVISION    ||--o{ FACT_MARKETING_SPEND   : "division_id"
+    DIM_DIVISION    ||--o{ FACT_FUNNEL            : "division_id"
+    DIM_DIVISION    ||--o{ FACT_MARKETING_BUDGET  : "division_id"
+    DIM_DIVISION    ||--o{ DIM_AUDIENCE           : "division_id"
+    DIM_DIVISION    ||--o{ DIM_PROGRAM            : "division_id"
+    DIM_DIVISION    ||--o{ DIM_INSTITUTION        : "division_id"
+    DIM_DIVISION    ||--o{ DIM_GEOGRAPHY          : "division_id"
+    DIM_DIVISION    ||--o{ DIM_CAMPAIGN           : "division_id"
+    DIM_DIVISION    ||--o{ DIM_USER_SECURITY      : "division_id (RLS)"
+
+    DIM_CHANNEL     ||--o{ FACT_MARKETING_SPEND   : "channel_id"
+    DIM_CHANNEL     ||--o{ FACT_FUNNEL            : "channel_id"
+    DIM_CHANNEL     ||--o{ FACT_MARKETING_BUDGET  : "channel_id"
+    DIM_CHANNEL     ||--o{ DIM_CAMPAIGN           : "channel_id"
+
+    DIM_CAMPAIGN    ||--o{ FACT_MARKETING_SPEND   : "campaign_id"
+    DIM_CAMPAIGN    ||--o{ FACT_FUNNEL            : "campaign_id"
+
+    DIM_AUDIENCE    ||--o{ FACT_MARKETING_SPEND   : "audience_id"
+    DIM_AUDIENCE    ||--o{ FACT_FUNNEL            : "audience_id"
+    DIM_AUDIENCE    ||--o{ DIM_CAMPAIGN           : "audience_id"
+
+    DIM_PROGRAM     ||--o{ FACT_MARKETING_SPEND   : "program_id"
+    DIM_PROGRAM     ||--o{ FACT_FUNNEL            : "program_id"
+
+    DIM_INSTITUTION ||--o{ FACT_MARKETING_SPEND   : "institution_id"
+    DIM_INSTITUTION ||--o{ FACT_FUNNEL            : "institution_id"
+    DIM_INSTITUTION ||--o{ DIM_CAMPAIGN           : "institution_id"
+
+    DIM_GEOGRAPHY   ||--o{ FACT_MARKETING_SPEND   : "geo_id"
+    DIM_GEOGRAPHY   ||--o{ FACT_FUNNEL            : "geo_id"
+
+    DIM_DATE {
+        DATE date_id PK
+        VARCHAR year_month
+        NUMBER quarter_num
+        VARCHAR quarter_label
+        NUMBER year_num
+        VARCHAR season
+        BOOLEAN is_weekend
+        BOOLEAN is_holiday
+    }
+    DIM_DIVISION {
+        NUMBER division_id PK
+        VARCHAR division_name
+        VARCHAR division_code
+    }
+    DIM_AUDIENCE {
+        NUMBER audience_id PK
+        VARCHAR audience_name
+        VARCHAR audience_group
+        NUMBER division_id FK
+    }
+    DIM_PROGRAM {
+        NUMBER program_id PK
+        VARCHAR program_name
+        VARCHAR program_group
+        VARCHAR credential_level
+        NUMBER division_id FK
+        BOOLEAN is_online
+        NUMBER first_year_tuition
+    }
+    DIM_INSTITUTION {
+        NUMBER institution_id PK
+        VARCHAR institution_name
+        VARCHAR institution_short
+        NUMBER division_id FK
+        VARCHAR delivery_mode
+    }
+    DIM_CHANNEL {
+        NUMBER channel_id PK
+        VARCHAR channel_name
+        VARCHAR channel_type
+        VARCHAR channel_family
+        BOOLEAN is_paid_media
+    }
+    DIM_GEOGRAPHY {
+        NUMBER geo_id PK
+        VARCHAR geo_name
+        VARCHAR geo_type
+        VARCHAR city
+        VARCHAR state
+        VARCHAR region
+        NUMBER division_id FK
+    }
+    DIM_USER_SECURITY {
+        VARCHAR user_email PK
+        NUMBER division_id PK
+        VARCHAR division_name
+        VARCHAR access_level
+        VARCHAR full_name
+    }
+    DIM_CAMPAIGN {
+        NUMBER campaign_id PK
+        VARCHAR campaign_name
+        NUMBER channel_id FK
+        NUMBER division_id FK
+        NUMBER audience_id FK
+        NUMBER institution_id FK
+        VARCHAR program_group
+        VARCHAR campaign_type
+        BOOLEAN is_branded
+        DATE start_date
+        DATE end_date
+    }
+    FACT_MARKETING_SPEND {
+        NUMBER spend_id PK
+        DATE date_id FK
+        NUMBER channel_id FK
+        NUMBER campaign_id FK
+        NUMBER division_id FK
+        NUMBER institution_id FK
+        NUMBER audience_id FK
+        NUMBER program_id FK
+        NUMBER geo_id FK
+        NUMBER impressions
+        NUMBER clicks
+        NUMBER spend
+    }
+    FACT_FUNNEL {
+        NUMBER funnel_id PK
+        DATE date_id FK
+        NUMBER channel_id FK
+        NUMBER campaign_id FK
+        NUMBER division_id FK
+        NUMBER institution_id FK
+        NUMBER audience_id FK
+        NUMBER program_id FK
+        NUMBER geo_id FK
+        NUMBER leads
+        NUMBER applications
+        NUMBER enrollments
+        NUMBER expected_first_year_revenue
+    }
+    FACT_MARKETING_BUDGET {
+        NUMBER budget_id PK
+        DATE month_start_date FK
+        NUMBER division_id FK
+        NUMBER channel_id FK
+        NUMBER target_spend
+    }

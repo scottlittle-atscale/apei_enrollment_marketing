@@ -1,0 +1,9 @@
+unique_name: Total Applications
+object_type: metric
+label: Total Applications
+calculation_method: sum
+dataset: FACT_FUNNEL
+column: APPLICATIONS
+unrelated_dimensions_handling: repeat
+description: Applications submitted.
+format: '#,##0'

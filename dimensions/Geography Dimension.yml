@@ -1,0 +1,54 @@
+unique_name: Geography Dimension
+object_type: dimension
+label: Geography Dimension
+description: Region > campus/market. 27 Health+ campuses across 8 states + online-national + military base regions.
+type: standard
+hierarchies:
+- unique_name: Geography
+  label: Geography
+  folder: Geography Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: Region
+  - unique_name: Geography
+    secondary_attributes:
+    - unique_name: State
+      label: State
+      dataset: DIM_GEOGRAPHY
+      name_column: STATE
+      key_columns:
+      - STATE
+      sort_column: STATE
+      folder: Geography Attributes
+    - unique_name: Geography Type
+      label: Geography Type
+      dataset: DIM_GEOGRAPHY
+      name_column: GEO_TYPE
+      key_columns:
+      - GEO_TYPE
+      sort_column: GEO_TYPE
+      folder: Geography Attributes
+    - unique_name: City
+      label: City
+      dataset: DIM_GEOGRAPHY
+      name_column: CITY
+      key_columns:
+      - CITY
+      sort_column: CITY
+      folder: Geography Attributes
+level_attributes:
+- unique_name: Region
+  label: Region
+  dataset: DIM_GEOGRAPHY
+  name_column: REGION
+  key_columns:
+  - REGION
+  sort_column: REGION
+- unique_name: Geography
+  label: Geography
+  dataset: DIM_GEOGRAPHY
+  name_column: GEO_NAME
+  key_columns:
+  - GEO_ID
+  is_unique_key: true
+  sort_column: GEO_ID

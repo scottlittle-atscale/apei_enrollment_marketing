@@ -1,0 +1,6 @@
+unique_name: Click-Through Rate
+object_type: metric_calc
+label: Click-Through Rate
+description: Clicks per impression (paid media).
+expression: CASE WHEN ISEMPTY([Measures].[Total Impressions]) THEN NULL ELSE [Measures].[Total Clicks] / [Measures].[Total Impressions] END
+format: percent

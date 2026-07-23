@@ -1,0 +1,132 @@
+unique_name: Date Dimension
+object_type: dimension
+label: Date Dimension
+description: 'Enrollment activity calendar: Year > Quarter > Month > Day, with built-in time-intelligence.'
+type: time
+calculation_groups:
+- unique_name: APEI Time Intelligence
+  label: APEI Time Intelligence
+  description: Built-in time-intelligence templates (YoY, YTD, QTD, period-over-period) applicable to any metric via the enrollment calendar.
+  folder: Date Attributes
+  calculated_members:
+  - unique_name: Current
+    template: Current
+    use_input_metric_format: true
+  - unique_name: Previous
+    template: Previous
+    use_input_metric_format: true
+  - unique_name: Current vs Previous
+    template: Current vs Previous
+    use_input_metric_format: true
+  - unique_name: Current vs Previous Pct
+    template: Current vs Previous Pct
+    format: percent
+  - unique_name: Next
+    template: Next
+    use_input_metric_format: true
+  - unique_name: Current vs Next
+    template: Current vs Next
+    use_input_metric_format: true
+  - unique_name: Last Year
+    template: Last Year
+    use_input_metric_format: true
+  - unique_name: Current vs Last Year
+    template: Current vs Last Year
+    use_input_metric_format: true
+  - unique_name: Current vs Last Year Pct
+    template: Current vs Last Year Pct
+    format: percent
+  - unique_name: Year to Date
+    template: Year to Date
+    use_input_metric_format: true
+  - unique_name: Quarter to Date
+    template: Quarter to Date
+    use_input_metric_format: true
+  - unique_name: Month to Date
+    template: Month to Date
+    use_input_metric_format: true
+  - unique_name: Pct of Parent
+    template: Pct of Parent
+    format: percent
+  - unique_name: Pct of Total
+    template: Pct of Total
+    format: percent
+hierarchies:
+- unique_name: Enrollment Calendar
+  label: Enrollment Calendar
+  folder: Date Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: Year
+  - unique_name: Quarter
+    secondary_attributes:
+    - unique_name: Quarter Name
+      label: Quarter Name
+      dataset: DIM_DATE
+      name_column: QUARTER_NAME
+      key_columns:
+      - QUARTER_NAME
+      sort_column: QUARTER_NAME
+      folder: Date Attributes
+  - unique_name: Month
+    secondary_attributes:
+    - unique_name: Month Name
+      label: Month Name
+      dataset: DIM_DATE
+      name_column: MONTH_NAME
+      key_columns:
+      - MONTH_NAME
+      sort_column: MONTH_NAME
+      folder: Date Attributes
+  - unique_name: Day
+    secondary_attributes:
+    - unique_name: Season
+      label: Season
+      dataset: DIM_DATE
+      name_column: SEASON
+      key_columns:
+      - SEASON
+      sort_column: SEASON
+      folder: Date Attributes
+    - unique_name: Day Name
+      label: Day Name
+      dataset: DIM_DATE
+      name_column: DAY_NAME
+      key_columns:
+      - DAY_NAME
+      sort_column: DAY_NAME
+      folder: Date Attributes
+level_attributes:
+- unique_name: Year
+  label: Year
+  dataset: DIM_DATE
+  name_column: YEAR_NUM
+  key_columns:
+  - YEAR_NUM
+  time_unit: year
+  sort_column: YEAR_NUM
+- unique_name: Quarter
+  label: Quarter
+  dataset: DIM_DATE
+  name_column: QUARTER_LABEL
+  key_columns:
+  - QUARTER_LABEL
+  time_unit: quarter
+  sort_column: QUARTER_LABEL
+- unique_name: Month
+  label: Month
+  dataset: DIM_DATE
+  name_column: YEAR_MONTH
+  key_columns:
+  - YEAR_MONTH
+  time_unit: month
+  sort_column: YEAR_MONTH
+- unique_name: Day
+  label: Day
+  dataset: DIM_DATE
+  name_column: DATE_ID
+  key_columns:
+  - DATE_ID
+  is_unique_key: true
+  time_unit: day
+  sort_column: DATE_ID

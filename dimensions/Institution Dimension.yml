@@ -1,0 +1,38 @@
+unique_name: Institution Dimension
+object_type: dimension
+label: Institution Dimension
+description: Brand / institution (AMU, APU, Rasmussen, Hondros).
+type: standard
+hierarchies:
+- unique_name: Institution
+  label: Institution
+  folder: Institution Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: Institution
+    secondary_attributes:
+    - unique_name: Institution Code
+      label: Institution Code
+      dataset: DIM_INSTITUTION
+      name_column: INSTITUTION_SHORT
+      key_columns:
+      - INSTITUTION_SHORT
+      sort_column: INSTITUTION_SHORT
+      folder: Institution Attributes
+    - unique_name: Delivery Mode
+      label: Delivery Mode
+      dataset: DIM_INSTITUTION
+      name_column: DELIVERY_MODE
+      key_columns:
+      - DELIVERY_MODE
+      sort_column: DELIVERY_MODE
+      folder: Institution Attributes
+level_attributes:
+- unique_name: Institution
+  label: Institution
+  dataset: DIM_INSTITUTION
+  name_column: INSTITUTION_NAME
+  key_columns:
+  - INSTITUTION_ID
+  is_unique_key: true
+  sort_column: INSTITUTION_ID

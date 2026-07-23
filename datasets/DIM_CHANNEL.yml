@@ -1,0 +1,16 @@
+unique_name: DIM_CHANNEL
+object_type: dataset
+label: DIM_CHANNEL
+connection_id: Connection - APEI Enrollment Marketing
+table: DIM_CHANNEL
+columns:
+- name: CHANNEL_ID
+  data_type: long
+- name: CHANNEL_NAME
+  data_type: string
+- name: CHANNEL_TYPE
+  data_type: string
+- name: CHANNEL_FAMILY
+  data_type: string
+- name: IS_PAID_MEDIA
+  data_type: boolean

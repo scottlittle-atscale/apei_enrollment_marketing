@@ -1,0 +1,46 @@
+unique_name: Program Dimension
+object_type: dimension
+label: Program Dimension
+description: Academic program rolled up to program group; credential level (Diploma>Associate>Bachelor>Master) exposed for the nursing-ladder story.
+type: standard
+hierarchies:
+- unique_name: Program
+  label: Program
+  folder: Program Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: Program Group
+  - unique_name: Program
+    secondary_attributes:
+    - unique_name: Credential Level
+      label: Credential Level
+      dataset: DIM_PROGRAM
+      name_column: CREDENTIAL_LEVEL
+      key_columns:
+      - CREDENTIAL_LEVEL
+      sort_column: CREDENTIAL_LEVEL
+      folder: Program Attributes
+    - unique_name: Online Program
+      label: Online Program
+      dataset: DIM_PROGRAM
+      name_column: IS_ONLINE
+      key_columns:
+      - IS_ONLINE
+      sort_column: IS_ONLINE
+      folder: Program Attributes
+level_attributes:
+- unique_name: Program Group
+  label: Program Group
+  dataset: DIM_PROGRAM
+  name_column: PROGRAM_GROUP
+  key_columns:
+  - PROGRAM_GROUP
+  sort_column: PROGRAM_GROUP
+- unique_name: Program
+  label: Program
+  dataset: DIM_PROGRAM
+  name_column: PROGRAM_NAME
+  key_columns:
+  - PROGRAM_ID
+  is_unique_key: true
+  sort_column: PROGRAM_ID

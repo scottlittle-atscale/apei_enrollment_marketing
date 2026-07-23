@@ -1,0 +1,14 @@
+unique_name: DIM_AUDIENCE
+object_type: dataset
+label: DIM_AUDIENCE
+connection_id: Connection - APEI Enrollment Marketing
+table: DIM_AUDIENCE
+columns:
+- name: AUDIENCE_ID
+  data_type: long
+- name: AUDIENCE_NAME
+  data_type: string
+- name: AUDIENCE_GROUP
+  data_type: string
+- name: DIVISION_ID
+  data_type: long

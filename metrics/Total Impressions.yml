@@ -1,0 +1,9 @@
+unique_name: Total Impressions
+object_type: metric
+label: Total Impressions
+calculation_method: sum
+dataset: FACT_MARKETING_SPEND
+column: IMPRESSIONS
+unrelated_dimensions_handling: repeat
+description: Paid-media impressions.
+format: '#,##0'

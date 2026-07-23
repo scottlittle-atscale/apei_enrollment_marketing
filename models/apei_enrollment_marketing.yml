@@ -1,0 +1,193 @@
+unique_name: apei_enrollment_marketing
+object_type: model
+label: APEI Enrollment Marketing
+visible: true
+description: Enrollment-marketing acquisition efficiency across Military+ and Health+, with division-based user row-level security.
+relationships:
+- unique_name: FACT_MARKETING_SPEND_Date_Dimension
+  from:
+    dataset: FACT_MARKETING_SPEND
+    join_columns:
+    - DATE_ID
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: FACT_MARKETING_SPEND_Channel_Dimension
+  from:
+    dataset: FACT_MARKETING_SPEND
+    join_columns:
+    - CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+- unique_name: FACT_MARKETING_SPEND_Campaign_Dimension
+  from:
+    dataset: FACT_MARKETING_SPEND
+    join_columns:
+    - CAMPAIGN_ID
+  to:
+    dimension: Campaign Dimension
+    level: Campaign
+- unique_name: FACT_MARKETING_SPEND_Division_Dimension
+  from:
+    dataset: FACT_MARKETING_SPEND
+    join_columns:
+    - DIVISION_ID
+  to:
+    dimension: Division Dimension
+    level: Division
+- unique_name: FACT_MARKETING_SPEND_Institution_Dimension
+  from:
+    dataset: FACT_MARKETING_SPEND
+    join_columns:
+    - INSTITUTION_ID
+  to:
+    dimension: Institution Dimension
+    level: Institution
+- unique_name: FACT_MARKETING_SPEND_Audience_Dimension
+  from:
+    dataset: FACT_MARKETING_SPEND
+    join_columns:
+    - AUDIENCE_ID
+  to:
+    dimension: Audience Dimension
+    level: Audience
+- unique_name: FACT_MARKETING_SPEND_Program_Dimension
+  from:
+    dataset: FACT_MARKETING_SPEND
+    join_columns:
+    - PROGRAM_ID
+  to:
+    dimension: Program Dimension
+    level: Program
+- unique_name: FACT_MARKETING_SPEND_Geography_Dimension
+  from:
+    dataset: FACT_MARKETING_SPEND
+    join_columns:
+    - GEO_ID
+  to:
+    dimension: Geography Dimension
+    level: Geography
+- unique_name: FACT_FUNNEL_Date_Dimension
+  from:
+    dataset: FACT_FUNNEL
+    join_columns:
+    - DATE_ID
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: FACT_FUNNEL_Channel_Dimension
+  from:
+    dataset: FACT_FUNNEL
+    join_columns:
+    - CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+- unique_name: FACT_FUNNEL_Campaign_Dimension
+  from:
+    dataset: FACT_FUNNEL
+    join_columns:
+    - CAMPAIGN_ID
+  to:
+    dimension: Campaign Dimension
+    level: Campaign
+- unique_name: FACT_FUNNEL_Division_Dimension
+  from:
+    dataset: FACT_FUNNEL
+    join_columns:
+    - DIVISION_ID
+  to:
+    dimension: Division Dimension
+    level: Division
+- unique_name: FACT_FUNNEL_Institution_Dimension
+  from:
+    dataset: FACT_FUNNEL
+    join_columns:
+    - INSTITUTION_ID
+  to:
+    dimension: Institution Dimension
+    level: Institution
+- unique_name: FACT_FUNNEL_Audience_Dimension
+  from:
+    dataset: FACT_FUNNEL
+    join_columns:
+    - AUDIENCE_ID
+  to:
+    dimension: Audience Dimension
+    level: Audience
+- unique_name: FACT_FUNNEL_Program_Dimension
+  from:
+    dataset: FACT_FUNNEL
+    join_columns:
+    - PROGRAM_ID
+  to:
+    dimension: Program Dimension
+    level: Program
+- unique_name: FACT_FUNNEL_Geography_Dimension
+  from:
+    dataset: FACT_FUNNEL
+    join_columns:
+    - GEO_ID
+  to:
+    dimension: Geography Dimension
+    level: Geography
+- unique_name: FACT_MARKETING_BUDGET_Date_Dimension
+  from:
+    dataset: FACT_MARKETING_BUDGET
+    join_columns:
+    - MONTH_START_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+- unique_name: FACT_MARKETING_BUDGET_Division_Dimension
+  from:
+    dataset: FACT_MARKETING_BUDGET
+    join_columns:
+    - DIVISION_ID
+  to:
+    dimension: Division Dimension
+    level: Division
+- unique_name: FACT_MARKETING_BUDGET_Channel_Dimension
+  from:
+    dataset: FACT_MARKETING_BUDGET
+    join_columns:
+    - CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+metrics:
+- unique_name: Total Spend
+  folder: Volume
+- unique_name: Total Impressions
+  folder: Volume
+- unique_name: Total Clicks
+  folder: Volume
+- unique_name: Total Leads
+  folder: Volume
+- unique_name: Total Applications
+  folder: Volume
+- unique_name: Total Starts
+  folder: Volume
+- unique_name: Expected First-Year Revenue
+  folder: Revenue & Budget
+- unique_name: Total Target Spend
+  folder: Revenue & Budget
+- unique_name: Cost per Lead
+  folder: Acquisition Cost
+- unique_name: Cost per Application
+  folder: Acquisition Cost
+- unique_name: Cost per Start
+  folder: Acquisition Cost
+- unique_name: Cost per Click
+  folder: Acquisition Cost
+- unique_name: Lead to Application Rate
+  folder: Funnel & Conversion
+- unique_name: Application to Start Rate
+  folder: Funnel & Conversion
+- unique_name: Lead to Start Rate
+  folder: Funnel & Conversion
+- unique_name: Click-Through Rate
+  folder: Funnel & Conversion
+- unique_name: Budget Attainment
+  folder: Revenue & Budget

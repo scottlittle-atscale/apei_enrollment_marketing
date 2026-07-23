@@ -1,0 +1,20 @@
+unique_name: DIM_GEOGRAPHY
+object_type: dataset
+label: DIM_GEOGRAPHY
+connection_id: Connection - APEI Enrollment Marketing
+table: DIM_GEOGRAPHY
+columns:
+- name: GEO_ID
+  data_type: long
+- name: GEO_NAME
+  data_type: string
+- name: GEO_TYPE
+  data_type: string
+- name: CITY
+  data_type: string
+- name: STATE
+  data_type: string
+- name: REGION
+  data_type: string
+- name: DIVISION_ID
+  data_type: long

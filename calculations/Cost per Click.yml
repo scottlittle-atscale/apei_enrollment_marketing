@@ -1,0 +1,6 @@
+unique_name: Cost per Click
+object_type: metric_calc
+label: Cost per Click
+description: Marketing spend per click (paid media).
+expression: CASE WHEN ISEMPTY([Measures].[Total Clicks]) THEN NULL ELSE [Measures].[Total Spend] / [Measures].[Total Clicks] END
+format: $#,##0.00

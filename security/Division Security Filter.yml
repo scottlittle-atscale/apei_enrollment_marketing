@@ -1,0 +1,11 @@
+unique_name: Division Security Filter
+object_type: row_security
+label: Division Security Filter
+description: 'User-based row-level security: maps each user_email to the division(s) they may see. Full-access users map to both divisions; hans@atscale.com to Health+ only.'
+dataset: DIM_USER_SECURITY
+filter_key_column: DIVISION_ID
+use_filter_key: true
+ids_column: USER_EMAIL
+id_type: user
+scope: all
+secure_totals: true

@@ -1,0 +1,16 @@
+unique_name: FACT_MARKETING_BUDGET
+object_type: dataset
+label: FACT_MARKETING_BUDGET
+connection_id: Connection - APEI Enrollment Marketing
+table: FACT_MARKETING_BUDGET
+columns:
+- name: BUDGET_ID
+  data_type: long
+- name: MONTH_START_DATE
+  data_type: date
+- name: DIVISION_ID
+  data_type: long
+- name: CHANNEL_ID
+  data_type: long
+- name: TARGET_SPEND
+  data_type: decimal(14,2)

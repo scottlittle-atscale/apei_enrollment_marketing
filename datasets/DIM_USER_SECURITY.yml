@@ -1,0 +1,16 @@
+unique_name: DIM_USER_SECURITY
+object_type: dataset
+label: DIM_USER_SECURITY
+connection_id: Connection - APEI Enrollment Marketing
+table: DIM_USER_SECURITY
+columns:
+- name: USER_EMAIL
+  data_type: string
+- name: DIVISION_ID
+  data_type: long
+- name: DIVISION_NAME
+  data_type: string
+- name: ACCESS_LEVEL
+  data_type: string
+- name: FULL_NAME
+  data_type: string

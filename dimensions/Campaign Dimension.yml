@@ -1,0 +1,46 @@
+unique_name: Campaign Dimension
+object_type: dimension
+label: Campaign Dimension
+description: Marketing campaign rolled up to campaign type; is_branded flags brand vs non-brand.
+type: standard
+hierarchies:
+- unique_name: Campaign
+  label: Campaign
+  folder: Campaign Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: Campaign Type
+  - unique_name: Campaign
+    secondary_attributes:
+    - unique_name: Branded
+      label: Branded
+      dataset: DIM_CAMPAIGN
+      name_column: IS_BRANDED
+      key_columns:
+      - IS_BRANDED
+      sort_column: IS_BRANDED
+      folder: Campaign Attributes
+    - unique_name: Program Focus
+      label: Program Focus
+      dataset: DIM_CAMPAIGN
+      name_column: PROGRAM_GROUP
+      key_columns:
+      - PROGRAM_GROUP
+      sort_column: PROGRAM_GROUP
+      folder: Campaign Attributes
+level_attributes:
+- unique_name: Campaign Type
+  label: Campaign Type
+  dataset: DIM_CAMPAIGN
+  name_column: CAMPAIGN_TYPE
+  key_columns:
+  - CAMPAIGN_TYPE
+  sort_column: CAMPAIGN_TYPE
+- unique_name: Campaign
+  label: Campaign
+  dataset: DIM_CAMPAIGN
+  name_column: CAMPAIGN_NAME
+  key_columns:
+  - CAMPAIGN_ID
+  is_unique_key: true
+  sort_column: CAMPAIGN_ID

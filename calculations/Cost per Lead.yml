@@ -1,0 +1,6 @@
+unique_name: Cost per Lead
+object_type: metric_calc
+label: Cost per Lead
+description: Marketing spend per lead.
+expression: CASE WHEN ISEMPTY([Measures].[Total Leads]) THEN NULL ELSE [Measures].[Total Spend] / [Measures].[Total Leads] END
+format: $#,##0

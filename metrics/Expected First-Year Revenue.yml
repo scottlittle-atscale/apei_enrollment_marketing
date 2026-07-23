@@ -1,0 +1,9 @@
+unique_name: Expected First-Year Revenue
+object_type: metric
+label: Expected First-Year Revenue
+calculation_method: sum
+dataset: FACT_FUNNEL
+column: EXPECTED_FIRST_YEAR_REVENUE
+unrelated_dimensions_handling: repeat
+description: Modeled first-year tuition revenue from starts.
+format: $#,##0

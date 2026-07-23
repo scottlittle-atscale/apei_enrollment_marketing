@@ -1,0 +1,9 @@
+unique_name: Total Leads
+object_type: metric
+label: Total Leads
+calculation_method: sum
+dataset: FACT_FUNNEL
+column: LEADS
+unrelated_dimensions_handling: repeat
+description: Inquiries / leads generated.
+format: '#,##0'

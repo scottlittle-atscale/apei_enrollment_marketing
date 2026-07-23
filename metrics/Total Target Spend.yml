@@ -1,0 +1,9 @@
+unique_name: Total Target Spend
+object_type: metric
+label: Total Target Spend
+calculation_method: sum
+dataset: FACT_MARKETING_BUDGET
+column: TARGET_SPEND
+unrelated_dimensions_handling: repeat
+description: Planned (budgeted) marketing spend.
+format: $#,##0

@@ -1,0 +1,9 @@
+unique_name: Total Clicks
+object_type: metric
+label: Total Clicks
+calculation_method: sum
+dataset: FACT_MARKETING_SPEND
+column: CLICKS
+unrelated_dimensions_handling: repeat
+description: Paid-media clicks.
+format: '#,##0'

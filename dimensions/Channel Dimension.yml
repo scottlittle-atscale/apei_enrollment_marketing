@@ -1,0 +1,46 @@
+unique_name: Channel Dimension
+object_type: dimension
+label: Channel Dimension
+description: Marketing channel rolled up to channel family; is_paid_media distinguishes paid media from earned/owned/field.
+type: standard
+hierarchies:
+- unique_name: Channel
+  label: Channel
+  folder: Channel Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: Channel Family
+  - unique_name: Channel
+    secondary_attributes:
+    - unique_name: Channel Type
+      label: Channel Type
+      dataset: DIM_CHANNEL
+      name_column: CHANNEL_TYPE
+      key_columns:
+      - CHANNEL_TYPE
+      sort_column: CHANNEL_TYPE
+      folder: Channel Attributes
+    - unique_name: Paid Media
+      label: Paid Media
+      dataset: DIM_CHANNEL
+      name_column: IS_PAID_MEDIA
+      key_columns:
+      - IS_PAID_MEDIA
+      sort_column: IS_PAID_MEDIA
+      folder: Channel Attributes
+level_attributes:
+- unique_name: Channel Family
+  label: Channel Family
+  dataset: DIM_CHANNEL
+  name_column: CHANNEL_FAMILY
+  key_columns:
+  - CHANNEL_FAMILY
+  sort_column: CHANNEL_FAMILY
+- unique_name: Channel
+  label: Channel
+  dataset: DIM_CHANNEL
+  name_column: CHANNEL_NAME
+  key_columns:
+  - CHANNEL_ID
+  is_unique_key: true
+  sort_column: CHANNEL_ID

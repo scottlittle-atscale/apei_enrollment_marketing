@@ -1,0 +1,9 @@
+unique_name: Total Spend
+object_type: metric
+label: Total Spend
+calculation_method: sum
+dataset: FACT_MARKETING_SPEND
+column: SPEND
+unrelated_dimensions_handling: repeat
+description: Total marketing spend.
+format: $#,##0
