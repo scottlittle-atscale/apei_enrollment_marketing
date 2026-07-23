@@ -191,3 +191,14 @@ metrics:
   folder: Funnel & Conversion
 - unique_name: Budget Attainment
   folder: Revenue & Budget
+perspectives:
+- unique_name: Field Recruiter
+  metrics:
+  - Total Spend
+  - Total Target Spend
+  - Budget Attainment
+  - Expected First-Year Revenue
+  - Cost per Lead
+  - Cost per Application
+  - Cost per Start
+  - Cost per Click
