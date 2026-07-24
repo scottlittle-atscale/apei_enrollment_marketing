@@ -2,5 +2,5 @@ unique_name: Lead to Application Rate
 object_type: metric_calc
 label: Lead to Application Rate
 description: Share of leads that submit an application.
-expression: CASE WHEN ISEMPTY([Measures].[Total Leads]) THEN NULL ELSE [Measures].[Total Applications] / [Measures].[Total Leads] END
+expression: CASE WHEN ISEMPTY([Measures].[Total Leads]) OR [Measures].[Total Leads] = 0 THEN NULL ELSE [Measures].[Total Applications] / [Measures].[Total Leads] END
 format: percent

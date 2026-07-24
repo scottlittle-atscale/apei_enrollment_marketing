@@ -2,5 +2,5 @@ unique_name: Cost per Application
 object_type: metric_calc
 label: Cost per Application
 description: Marketing spend per application.
-expression: CASE WHEN ISEMPTY([Measures].[Total Applications]) THEN NULL ELSE [Measures].[Total Spend] / [Measures].[Total Applications] END
+expression: CASE WHEN ISEMPTY([Measures].[Total Applications]) OR [Measures].[Total Applications] = 0 THEN NULL ELSE [Measures].[Total Spend] / [Measures].[Total Applications] END
 format: $#,##0
