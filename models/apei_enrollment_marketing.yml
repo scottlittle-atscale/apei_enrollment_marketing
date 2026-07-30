@@ -167,7 +167,7 @@ metrics:
   folder: Volume
 - unique_name: Total Applications
   folder: Volume
-- unique_name: Total Starts
+- unique_name: Total Enrollments
   folder: Volume
 - unique_name: Expected First-Year Revenue
   folder: Revenue & Budget
@@ -177,20 +177,26 @@ metrics:
   folder: Acquisition Cost
 - unique_name: Cost per Application
   folder: Acquisition Cost
-- unique_name: Cost per Start
+- unique_name: Cost per Enrollment
   folder: Acquisition Cost
 - unique_name: Cost per Click
   folder: Acquisition Cost
 - unique_name: Lead to Application Rate
   folder: Funnel & Conversion
-- unique_name: Application to Start Rate
+- unique_name: Application to Enrollment Rate
   folder: Funnel & Conversion
-- unique_name: Lead to Start Rate
+- unique_name: Lead to Enrollment Rate
   folder: Funnel & Conversion
 - unique_name: Click-Through Rate
   folder: Funnel & Conversion
 - unique_name: Budget Attainment
   folder: Revenue & Budget
+- unique_name: Total Spend Prior Year
+  folder: Time Intelligence
+- unique_name: Total Spend Rolling 12-Period Total
+  folder: Time Intelligence
+- unique_name: Total Spend Prior Period
+  folder: Time Intelligence
 perspectives:
 - unique_name: Field Recruiter
   metrics:
@@ -200,5 +206,5 @@ perspectives:
   - Expected First-Year Revenue
   - Cost per Lead
   - Cost per Application
-  - Cost per Start
+  - Cost per Enrollment
   - Cost per Click

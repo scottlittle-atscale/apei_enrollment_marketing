@@ -1,6 +1,0 @@
-unique_name: Application to Start Rate
-object_type: metric_calc
-label: Application to Start Rate
-description: Share of applications that convert to a start.
-expression: CASE WHEN ISEMPTY([Measures].[Total Applications]) OR [Measures].[Total Applications] = 0 THEN NULL ELSE [Measures].[Total Starts] / [Measures].[Total Applications] END
-format: percent

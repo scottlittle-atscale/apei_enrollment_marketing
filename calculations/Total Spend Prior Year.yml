@@ -1,0 +1,6 @@
+unique_name: Total Spend Prior Year
+object_type: metric_calc
+label: Total Spend Prior Year
+description: Total marketing spend in the same period one year earlier (blank when there is no prior year).
+expression: (ParallelPeriod([Date Dimension].[Enrollment Calendar].[Year], 1, [Date Dimension].[Enrollment Calendar].CurrentMember), [Measures].[Total Spend])
+format: $#,##0

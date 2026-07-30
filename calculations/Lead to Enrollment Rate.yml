@@ -1,0 +1,6 @@
+unique_name: Lead to Enrollment Rate
+object_type: metric_calc
+label: Lead to Start Rate
+description: Overall inquiry-to-start conversion.
+expression: CASE WHEN ISEMPTY([Measures].[Total Leads]) OR [Measures].[Total Leads] = 0 THEN NULL ELSE [Measures].[Total Enrollments] / [Measures].[Total Leads] END
+format: percent

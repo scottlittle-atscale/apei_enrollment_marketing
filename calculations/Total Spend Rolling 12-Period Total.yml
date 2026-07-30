@@ -1,0 +1,6 @@
+unique_name: Total Spend Rolling 12-Period Total
+object_type: metric_calc
+label: Total Spend (Rolling 12 Periods)
+description: Trailing 12-period total of marketing spend. Use at the Month grain for a trailing-twelve-months (TTM) view.
+expression: 'Sum([Date Dimension].[Enrollment Calendar].CurrentMember.Lag(11) : [Date Dimension].[Enrollment Calendar].CurrentMember, [Measures].[Total Spend])'
+format: $#,##0

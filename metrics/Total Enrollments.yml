@@ -1,0 +1,9 @@
+unique_name: Total Enrollments
+object_type: metric
+label: Total Enrollments
+description: New enrollments (starts).
+calculation_method: sum
+column: ENROLLMENTS
+dataset: FACT_FUNNEL
+format: '#,##0'
+unrelated_dimensions_handling: repeat

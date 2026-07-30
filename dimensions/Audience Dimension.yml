@@ -1,29 +1,31 @@
 unique_name: Audience Dimension
 object_type: dimension
 label: Audience Dimension
-description: Prospect sub-segment (Active-Duty, Veteran, Military Family, Prospective Nurse, Allied Health, ...) rolled up to audience group.
-type: standard
+description: >-
+  Prospect sub-segment (Active-Duty, Veteran, Military Family, Prospective
+  Nurse, Allied Health, ...) rolled up to audience group.
 hierarchies:
-- unique_name: Audience
-  label: Audience
-  folder: Audience Attributes
-  filter_empty: 'yes'
-  levels:
-  - unique_name: Audience Group
   - unique_name: Audience
+    label: Audience
+    filter_empty: 'yes'
+    folder: Audience Attributes
+    levels:
+      - unique_name: Audience Group
+      - unique_name: Audience
 level_attributes:
-- unique_name: Audience Group
-  label: Audience Group
-  dataset: DIM_AUDIENCE
-  name_column: AUDIENCE_GROUP
-  key_columns:
-  - AUDIENCE_GROUP
-  sort_column: AUDIENCE_GROUP
-- unique_name: Audience
-  label: Audience
-  dataset: DIM_AUDIENCE
-  name_column: AUDIENCE_NAME
-  key_columns:
-  - AUDIENCE_ID
-  is_unique_key: true
-  sort_column: AUDIENCE_ID
+  - unique_name: Audience Group
+    label: Audience Group
+    dataset: DIM_AUDIENCE
+    key_columns:
+      - AUDIENCE_GROUP
+    name_column: AUDIENCE_GROUP
+    sort_column: AUDIENCE_GROUP
+  - unique_name: Audience
+    label: Audience
+    dataset: DIM_AUDIENCE
+    is_unique_key: true
+    key_columns:
+      - AUDIENCE_ID
+    name_column: AUDIENCE_NAME
+    sort_column: AUDIENCE_ID
+type: standard
